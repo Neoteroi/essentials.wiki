@@ -5,7 +5,8 @@
 * `time`
 * `UUID`
 * `bytes`
-That cause a `TypeError` exception when using the default `JSONEncoder` class.
+
+These types cause a `TypeError` exception when using the default `JSONEncoder` class.
 
 Example:
 ```python
