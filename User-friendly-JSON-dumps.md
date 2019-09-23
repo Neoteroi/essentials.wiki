@@ -1,12 +1,12 @@
-`essentials` includes an user-friendly `json.JSONEncoder` class, handling these common objects:
+The default `json.JSONEncoder` class, when using `json` built-in module, throws a `TypeError` exception when trying to serialize common objects as `UUID`, `datetime`, `date`.
+
+`essentials` includes an user-friendly encoder class that handles these common objects:
 
 * `datetime`
 * `date`
 * `time`
 * `UUID`
 * `bytes`
-
-These types cause a `TypeError` exception when using the default `JSONEncoder` class.
 
 Example:
 ```python
