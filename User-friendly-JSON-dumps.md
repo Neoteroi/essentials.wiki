@@ -7,6 +7,7 @@ The default `json.JSONEncoder` class, when using `json` built-in module, throws 
 * `time`
 * `UUID`
 * `bytes`
+* classes implementing a `dict()` method, like [pydantic BaseModel](https://pydantic-docs.helpmanual.io)
 
 Example:
 ```python
