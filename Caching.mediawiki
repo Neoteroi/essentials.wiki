@@ -1,4 +1,5 @@
 # lazy decorator
+
 Wraps a function so that it is called up to once every `max_seconds`, by input arguments.
 Results are cached by input arguments, by default in a LRU cache of max size 500.
 To have a cache without size limit, use a dictionary as cache: `@lazy(1, {})`.
