@@ -16,7 +16,7 @@ def file_exists(file_path):
 
 ```
 
-For example
+Note from example above: results from `ipython` `%timeit`:
 ```
 In [87]: %timeit file_exists("~/projects/github/essentials/tests/test_caching.py")                                                                                                                                        
 583 ns ± 11.6 ns per loop (mean ± std. dev. of 7 runs, 1000000 loops each)
