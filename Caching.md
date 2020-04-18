@@ -1,7 +1,7 @@
-# lazy decorator
+## lazy decorator
 
 Wraps a function so that it is called up to once every `max_seconds`, by input arguments.
-Results are cached by input arguments, by default in a LRU cache of max size 500.
+Results are stored in a cache, by default a LRU cache of max size 500.
 To have a cache without size limit, use a dictionary as cache: `@lazy(1, {})`.
 
 ```python
@@ -25,7 +25,7 @@ In [88]: %timeit os.path.isfile("~/projects/github/essentials/tests/test_caching
 1.9 µs ± 33.4 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
 ```
 
-# Cache
+## Cache
 Basic cache with LRU (least recently used) strategy:
 
 ```python
@@ -46,4 +46,26 @@ cache_of_integers = Cache[int]()
 cache['foo'] = 'foo'  # <-- mypy reports error here
 ```
 
-# 
+## ExpiringCache
+A cache whose items can expire by a given function.
+
+```python
+import time
+
+from essentials.caching import ExpiringCache
+
+# create a cache whose items expire after 0.1 seconds:
+cache = ExpiringCache.with_max_age(0.1)
+cache['foo'] = 'Foo'
+
+time.sleep(0.2)
+
+assert cache.get('foo') is None
+
+cache['foo'] = 'Foo'
+
+time.sleep(0.2)
+
+assert 'foo' not in cache
+
+```
