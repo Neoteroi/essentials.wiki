@@ -1,0 +1,48 @@
+# lazy decorator
+Wraps a function so that it is called up to once every `max_seconds`, by input arguments.
+Results are cached by input arguments, by default in a LRU cache of max size 500.
+To have a cache without size limit, use a dictionary as cache: `@lazy(1, {})`.
+
+```python
+import os
+
+from essentials.caching import lazy
+
+# example: a function that caches results of `os.path.isfile` by path, up to 1 second
+@lazy(1) 
+def file_exists(file_path): 
+    return os.path.isfile(file_path)
+
+```
+
+For example
+```
+In [87]: %timeit file_exists("~/projects/github/essentials/tests/test_caching.py")                                                                                                                                        
+583 ns ± 11.6 ns per loop (mean ± std. dev. of 7 runs, 1000000 loops each)
+
+In [88]: %timeit os.path.isfile("~/projects/github/essentials/tests/test_caching.py")                                                                                                                                     
+1.9 µs ± 33.4 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
+```
+
+# Cache
+Basic cache with LRU (least recently used) strategy:
+
+```python
+from essentials.caching import Cache
+
+# create a cache object with default maximum size (500)
+cache = Cache()
+
+# set item
+cache['foo'] = 12
+
+# get item
+x = cache['foo']
+
+# optionally, use typing annotation for values (to get help from linters):
+cache_of_integers = Cache[int]()
+
+cache['foo'] = 'foo'  # <-- mypy reports error here
+```
+
+# 
