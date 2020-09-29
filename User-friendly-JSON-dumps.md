@@ -1,12 +1,13 @@
-The default `json.JSONEncoder` class, when using `json` built-in module, throws a `TypeError` exception when trying to serialize common objects as `UUID`, `datetime`, `date`.
+The default `json.JSONEncoder` class, when using `json` built-in module, throws a `TypeError` exception when trying to serialize common objects such as `UUID`, `datetime`, `date`.
 
-`essentials` includes an user-friendly encoder class that handles these common objects:
+`essentials` includes a more user-friendly encoder class that handles these objects:
 
 * `datetime`
 * `date`
 * `time`
 * `UUID`
 * `bytes`
+* `dataclasses.dataclass`
 * instances of classes implementing a `dict()` method, like [pydantic BaseModel](https://pydantic-docs.helpmanual.io)
 
 Example:
