@@ -43,7 +43,7 @@ x = cache['foo']
 # optionally, use typing annotation for values (to get help from linters):
 cache_of_integers = Cache[int]()
 
-cache['foo'] = 'foo'  # <-- mypy reports error here
+cache_of_integers ['foo'] = 'foo'  # <-- mypy reports error here
 ```
 
 ## ExpiringCache
